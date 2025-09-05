@@ -1,0 +1,10 @@
+*.o
+*.a
+*.so
+*.db
+*.swp
+*.bin
+*.out
+build/
+tools/
+makefile
