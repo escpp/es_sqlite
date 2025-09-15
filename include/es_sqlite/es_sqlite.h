@@ -1,7 +1,6 @@
 #pragma once
 #include "es_sqlite/SqliteField.h"
 #include "es_sqlite/SqliteTable.h"
-#include "es_sqlite/SqliteCreateTable.h"
 
 #include "es_sqlite/SqliteValue.h"
 #include "es_sqlite/SqliteRow.h"
@@ -14,3 +13,4 @@
 #include "es_sqlite/SqliteDelete.h"
 
 #include "es_sqlite/SqliteConnection.h"
+#include "es_sqlite/SqliteInstance.h"

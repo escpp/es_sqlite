@@ -6,6 +6,8 @@
 
 SqliteConnection::SqliteConnection(const std::string &path) : m_db(nullptr), m_connected(false)
 {
+    std::lock_guard<std::mutex> lock(m_mutex);
+
     int rc = sqlite3_open(path.c_str(), &m_db);
     if (rc != SQLITE_OK)
     {
@@ -16,6 +18,8 @@ SqliteConnection::SqliteConnection(const std::string &path) : m_db(nullptr), m_c
 
 SqliteConnection::~SqliteConnection()
 {
+    std::lock_guard<std::mutex> lock(m_mutex);
+
     if (m_db)
     {
         sqlite3_close(m_db);
@@ -26,6 +30,8 @@ SqliteConnection::~SqliteConnection()
 
 bool SqliteConnection::execute(const std::string &sql) const
 {
+    std::lock_guard<std::mutex> lock(*(std::mutex*)&m_mutex);
+    
     // std::cout << sql << std::endl;
     if (!m_connected || !m_db || sql.empty())
     {
@@ -37,6 +43,8 @@ bool SqliteConnection::execute(const std::string &sql) const
 
 bool SqliteConnection::query(const std::string &sql, SqliteResult &result) const
 {
+    std::lock_guard<std::mutex> lock(*(std::mutex*)&m_mutex);
+    
     if (!m_connected || !m_db || sql.empty())
     {
         std::cout << "数据库未连接或SQL语句为空" << std::endl;
@@ -49,16 +57,22 @@ bool SqliteConnection::query(const std::string &sql, SqliteResult &result) const
 
 bool SqliteConnection::begin_transaction()
 {
+    std::lock_guard<std::mutex> lock(m_mutex);
+    
     return exec_non_query("BEGIN TRANSACTION");
 }
 
 bool SqliteConnection::commit()
 {
+    std::lock_guard<std::mutex> lock(m_mutex);
+    
     return exec_non_query("COMMIT");
 }
 
 bool SqliteConnection::rollback()
 {
+    std::lock_guard<std::mutex> lock(m_mutex);
+    
     return exec_non_query("ROLLBACK");
 }
 
@@ -73,6 +87,7 @@ bool SqliteConnection::exec_select(const std::string &sql, SqliteResult &result)
     int rc = sqlite3_prepare_v2(m_db, sql.c_str(), -1, &stmt, nullptr);
     if (rc != SQLITE_OK)
     {
+        std::cerr << "SQL语句错误: " << sqlite3_errmsg(m_db) << std::endl;
         return false;
     }
 
@@ -149,6 +164,7 @@ bool SqliteConnection::exec_non_query(const std::string &sql) const
     {
         if (err_msg)
         {
+            std::cerr << "SQL执行失败: " << err_msg << std::endl;
             sqlite3_free(err_msg);
         }
         return false;

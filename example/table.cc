@@ -14,13 +14,13 @@ int main(int argc, char *argv[])
     SqliteTable table("test");
 
     // 构造表字段
-    table
-        .add_field("id", SqliteField::INT, SqliteField::IS_PRIMARY | SqliteField::IS_NOT_NULL)
-        .add_field("name", SqliteField::TEXT, SqliteField::IS_NOT_NULL| SqliteField::IS_UNIQUE| SqliteField::IS_INDEX)
-        .add_field("age", SqliteField::INT)
-        .add_field("phone", SqliteField::TEXT)
-        .add_field("email", SqliteField::TEXT);
+    table["id"    ].set(SqliteField::INT , SqliteField::IS_PRIMARY | SqliteField::IS_NOT_NULL                       );
+    table["name"  ].set(SqliteField::TEXT, SqliteField::IS_NOT_NULL | SqliteField::IS_UNIQUE | SqliteField::IS_INDEX);
+    table["age"   ].set(SqliteField::INT                                                                            );
+    table["phone" ].set(SqliteField::TEXT                                                                           );
+    table["email" ].set(SqliteField::TEXT                                                                           );
 
+    std::cout << table.to_sql() << std::endl;
     // 执行创建表
     bool ret = table.create(conn);
     if (ret)

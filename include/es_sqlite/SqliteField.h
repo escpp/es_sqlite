@@ -9,7 +9,7 @@ public:
      */
     enum field_type {
         INT,     ///< 整数类型
-        DOUBLE,  ///< 浮点数类型  
+        FLOAT,   ///< 浮点数类型  
         TEXT,    ///< 文本类型
         BLOB     ///< 二进制类型
     };
@@ -42,6 +42,13 @@ public:
      * @param flags 字段标志位，默认为0
      */
     SqliteField(const std::string& name, int type, int flags = 0);
+
+    /**
+     * @brief 设置字段类型和标志位
+     * @param type 字段类型
+     * @param flags 字段标志位，默认为0
+     */
+    void set(int type, int flags=0);
     
     /**
      * @brief 获取字段名
@@ -69,10 +76,18 @@ public:
     bool has_flag(int flag) const;
     
     /**
+     * @brief 设置字段名
+     * @param name 要设置的字段名
+     * @return 字段对象本身，用于链式调用
+     */
+    SqliteField& set_name(const std::string &name);
+    
+    /**
      * @brief 设置字段标志位
      * @param flag 要设置的标志位
+     * @return 字段对象本身，用于链式调用
      */
-    void set_flag(int flag);
+    SqliteField&  set_flag(int flag);
     
     /**
      * @brief 清除字段标志位

@@ -9,6 +9,7 @@ class SqliteTable {
 private:
     std::string m_table_name; ///< 表名
     std::map<std::string, SqliteField> m_fields; ///< 字段名到字段对象的映射
+    std::map<std::string, int> m_fields_order; ///< 字段名到字段顺序的映射
 
 public:
     SqliteTable() = delete;
@@ -17,6 +18,12 @@ public:
      * @brief 
      */
     SqliteTable(const std::string &table_name);
+
+    /**
+     * @brief 获取表名
+     * @return 返回表名
+     */
+    const std::string& get_name(void) const;
 
     /**
      * @brief 添加字段到表定义
@@ -33,6 +40,13 @@ public:
      * @return 返回自身的引用，支持链式调用
      */
     SqliteTable& add_field(const std::string& name, int type, int flags = 0);
+
+    /**
+     * @brief 获取字段对象,如果字段不存在则创建
+     * @param name 字段名
+     * @return 字段对象引用
+     */
+    SqliteField& operator[](const std::string& name);
     
     /**
      * @brief 生成CREATE TABLE SQL语句

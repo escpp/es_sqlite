@@ -9,6 +9,12 @@ SqliteField::SqliteField(const std::string& name, int type, int flags)
     : m_name(name), m_type(type), m_flags(flags) {
 }
 
+void SqliteField::set(int type, int flags) 
+{
+    m_type = type;
+    m_flags = flags;
+}
+
 const std::string& SqliteField::get_name() const {
     return m_name;
 }
@@ -25,8 +31,15 @@ bool SqliteField::has_flag(int flag) const {
     return (m_flags & flag) != 0;
 }
 
-void SqliteField::set_flag(int flag) {
+SqliteField& SqliteField::set_name(const std::string &name)
+{
+    m_name = name;
+    return *this;
+}
+
+SqliteField& SqliteField::set_flag(int flag) {
     m_flags |= flag;
+    return *this;
 }
 
 void SqliteField::clear_flag(int flag) {
@@ -37,7 +50,7 @@ std::string SqliteField::to_sql_type() const {
     switch (m_type) {
         case INT:
             return "INTEGER";
-        case DOUBLE:
+        case FLOAT:
             return "REAL";
         case TEXT:
             return "TEXT";

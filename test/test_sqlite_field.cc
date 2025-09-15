@@ -6,7 +6,7 @@ int main() {
     SqliteField id_field("id", SqliteField::INT, SqliteField::IS_PRIMARY | SqliteField::IS_NOT_NULL);
     SqliteField name_field("name", SqliteField::TEXT, SqliteField::IS_NOT_NULL);
     SqliteField age_field("age", SqliteField::INT);
-    SqliteField salary_field("salary", SqliteField::DOUBLE);
+    SqliteField salary_field("salary", SqliteField::FLOAT);
     SqliteField avatar_field("avatar", SqliteField::BLOB);
     
     std::cout << "=== 字段信息测试 ===\n";

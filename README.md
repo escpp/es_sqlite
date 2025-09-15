@@ -8,7 +8,7 @@ include/
     ├── SqliteRow.h             -- 行数据 SqliteValue[name]
     ├── SqliteResult.h          -- 查询结果 SqliteRow[]
     ├── SqliteField.h           -- 字段创建语句构造类
-    ├── SqliteCreateTable.h     -- CREATE TABLE 语句构造类
+    ├── SqliteTable.h     -- CREATE TABLE 语句构造类
     ├── SqliteInsert.h          -- INSERT 语句构造类
     ├── SqliteFilter.h          -- 过滤条件语句构造类
     ├── SqliteDelete.h          -- DELETE 语句构造类
@@ -16,7 +16,7 @@ include/
     ├── SqliteUpdate.h          -- UPDATE 语句构造类
 ```
 
-# SqliteCreateTable 使用
+# SqliteTable 使用
 ```c++
 #include "es_sqlite/es_sqlite.h"
 #include <iostream>
@@ -31,10 +31,10 @@ int main(int argc, char *argv[])
     }
 
     // 创建表
-    SqliteCreateTable create_table("test");
+    SqliteTable table("test");
 
     // 构造表字段
-    create_table
+    table
         .add_field("id", SqliteField::INT, SqliteField::IS_PRIMARY | SqliteField::IS_NOT_NULL)
         .add_field("name", SqliteField::TEXT)
         .add_field("age", SqliteField::INT)
@@ -42,7 +42,7 @@ int main(int argc, char *argv[])
         .add_field("email", SqliteField::TEXT);
 
     // 执行创建表
-    bool ret = create_table.execute(conn);
+    bool ret = table.create(conn);
     if (ret)
     {
         std::cout << "create table success" << std::endl;
@@ -119,7 +119,7 @@ int main(int argc, char *argv[])
         {"吴十", 45}
     };
 
-    SqliteCreateTable table("test");
+    SqliteTable table("test");
     SqliteInsert insert("test");
     for (auto &d : data)
     {

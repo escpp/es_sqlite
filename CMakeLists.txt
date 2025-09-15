@@ -21,7 +21,6 @@ set(
     src/SqliteDelete.cc
     src/SqliteField.cc
     src/SqliteTable.cc
-    src/SqliteCreateTable.cc
 )
 
 # 创建静态库
@@ -68,6 +67,11 @@ add_executable(example_update
 )
 target_link_libraries(example_update es_sqlite SQLite::SQLite3)
 
+add_executable(example_instance 
+    example/instance.cc
+)
+target_link_libraries(example_instance es_sqlite SQLite::SQLite3)
+
 # 创建测试可执行文件
 add_executable(test_insert 
     test/test_insert.cc
@@ -89,10 +93,10 @@ add_executable(test_update_convenient
 )
 target_link_libraries(test_update_convenient es_sqlite SQLite::SQLite3)
 
-add_executable(test_sqlite_create_table 
-    test/test_sqlite_create_table.cc
+add_executable(test_sqlite_table 
+    test/test_sqlite_table.cc
 )
-target_link_libraries(test_sqlite_create_table es_sqlite SQLite::SQLite3)
+target_link_libraries(test_sqlite_table es_sqlite SQLite::SQLite3)
 
 add_executable(test_sqlite_field 
     test/test_sqlite_field.cc

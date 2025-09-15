@@ -23,7 +23,12 @@ int main(int argc, char *argv[])
         {"吴十", 45}
     };
 
-    SqliteCreateTable table("test");
+    SqliteTable table("test");
+    table.add_field("id", SqliteField::INT, SqliteField::IS_PRIMARY);
+    table.add_field("name", SqliteField::TEXT);
+    table.add_field("age", SqliteField::INT);
+    table.create(conn);
+
     SqliteInsert insert("test");
     for (auto &d : data)
     {

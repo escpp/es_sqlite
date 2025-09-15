@@ -1,14 +1,16 @@
 #pragma once
-
-#include "es_sqlite/SqliteResult.h"
 #include <sqlite3.h>
 #include <string>
 #include <stdexcept>
+#include <mutex>
+
+#include "es_sqlite/SqliteResult.h"
 
 class SqliteConnection {
 private:
     sqlite3* m_db;
     bool m_connected;
+    std::mutex m_mutex;
 
 public:
     /**
